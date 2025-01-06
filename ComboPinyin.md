@@ -9,6 +9,11 @@
 標準設備廣兼容　六鍵無衝七指禪 \
 速記千宗歸簡易　音韻萬變列琴盤
 
+### 指法演示
+
+  - 〈宮保拼音並擊術〉[YouTube](https://youtube.com/shorts/iLqb8Pmah7Q) · [嗶哩嗶哩](https://www.bilibili.com/video/BV1PirLYfE1s/)
+  - 〈鼠鬚管〉[YouTube](https://www.youtube.com/shorts/741fOTV4oOM) · [嗶哩嗶哩](https://www.bilibili.com/video/BV1uECWYcEYc/)
+
 ## 宮保拼音是啥
 
 宮保拼音，洋文：Combo Pinyin，是用電腦鍵盤並擊輸入的拼音輸入法。
@@ -17,8 +22,6 @@
 
 並擊輸入類似在鋼琴鍵盤上演奏和絃。一次擊鍵能傳達大量信息。
 因此這種輸入方式節奏清晰、操作舒適，特別是能與中文一字一音的韻律同步。
-
-演示：[YouTube](https://www.youtube.com/shorts/741fOTV4oOM) · [嗶哩嗶哩](https://www.bilibili.com/video/BV1uECWYcEYc/)
 
 宮保拼音的靈感來源——速錄技術，也是用並擊的方法在專業設備上快速錄入文字、記錄語音的。
 爲求兼容最廣泛的電腦硬件和應用，宮保拼音設計了爲標準電腦鍵盤優化的並擊鍵位佈局，
