@@ -33,6 +33,7 @@
     - [備份及合併詞典快照](#備份及合併詞典快照)
     - [導出及導入文本碼表](#導出及導入文本碼表)
     - [導入其他來源的碼表](#導入其他來源的碼表)
+    - [添加自定義短語](#添加自定義短語)
     - [同步用戶資料](#同步用戶資料)
       - [設定同步位置](#設定同步位置)
 
@@ -332,7 +333,7 @@ https://gist.github.com/lotem/5443073
 https://github.com/rime-aca/dictionaries
 
 特別地，如果要用新碼表的內容完全取代原有的 `luna_pinyin` 詞典，則無須以上步驟：
-將編寫好的新詞典命名爲 `luna_pinyin.dict.yaml` 放置於 Rime 的「用戶文件夾」，重新部署即可。
+將編寫好的新詞典命名爲 `luna_pinyin.dict.yaml` 放置於 Rime 的 [用戶文件夾](https://github.com/rime/home/wiki/UserData)，重新部署即可。
 
 ---
 
@@ -356,13 +357,59 @@ https://github.com/rime-aca/dictionaries
 
 第四點，凡是編碼爲源碼表中未出現過的形式，如通過「拼寫運算」實現的簡拼、異拼，又如編碼中的拼寫錯誤，都將導致該條記錄成爲用戶詞典中的無效數據，因爲無法通過正常的輸入檢索到。
 
+### 添加自定義短語
+
+若個別編碼的格式與主詞典的編碼類型（例如拼音）不同，推薦採用自定義短語機制。
+
+自定義短語是一種用文本文件存儲的簡單 Rime 詞典。可定義編碼爲固定字符串的文字。
+
+預設的「朙月拼音」輸入方案已經包含自定義短語的相關設置，文件位置爲
+[用戶文件夾](https://github.com/rime/home/wiki/UserData)/`custom_phrase.txt`，
+按下文給出的樣例創建文本文件，並重新部署即可。
+
+用家可參考「朙月拼音」在自己的方案中添加兩處代碼，以啓用自定義短語：
+
+ - https://github.com/rime/rime-luna-pinyin/blob/781ba525b1e2819170a85f98b0047f5b7450868f/luna_pinyin.schema.yaml#L49
+ - https://github.com/rime/rime-luna-pinyin/blob/781ba525b1e2819170a85f98b0047f5b7450868f/luna_pinyin.schema.yaml#L72
+
+Rime 自定義短語文件樣例 <https://gist.github.com/lotem/5440677>
+
+``` yaml
+# Rime table
+# coding: utf-8
+#@/db_name	custom_phrase.txt
+#@/db_type	tabledb
+#
+# 用於【朙月拼音】系列輸入方案
+# 【小狼毫】0.9.21 以上
+#
+# 請將該文件以UTF-8編碼保存爲
+# Rime 用戶文件夾/custom_phrase.txt
+#
+# 碼表各字段以製表符（Tab）分隔。各字段爲：
+#   - 文字
+#   - 編碼
+#   - 權重（決定重碼的次序、可選，權重高則選項在前）
+#
+# 雖然文本碼表方便編輯，但性能有限，不適合導入大量條目。
+#
+# 出現在以下這行註釋之後的 # 不再識別爲註釋：
+# no comment
+
+中州韻輸入法引擎	rime	3
+Rime Input Method Engine	rime	2
+https://rime.im/	rime	1
+星際我爭霸	starcraft
+tassadar@protoss.net	email
+```
+
 ### 同步用戶資料
 
 藉助移動存儲設備，或在線存儲服務如Dropbox，在多臺電腦及不同系統之間同步用戶詞典和用戶設定。
 
 #### 設定同步位置
 
-默認地，詞典快照備份到 RIME用戶文件夾\sync\UUID 這個地方。如果你要用 Dropbox 或 U盤在不同機器/系統之間同步用戶詞典，則需要設定同步的目標文件夾，如 `D:\Dropbox\RimeSync` 。
+默認地，詞典快照備份到 [RIME用戶文件夾](https://github.com/rime/home/wiki/UserData)\sync\UUID 這個地方。如果你要用 Dropbox 或 U盤在不同機器/系統之間同步用戶詞典，則需要設定同步的目標文件夾，如 `D:\Dropbox\RimeSync` 。
 
 直接編輯用戶文件夾下的 `installation.yaml` ，添加：
 
