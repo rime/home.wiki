@@ -139,29 +139,37 @@ http://www.boost.org/doc/libs/1_49_0/libs/regex/doc/html/boost_regex/syntax/perl
 
 在「[部署](https://github.com/rime/home/wiki/CustomizationGuide#%E9%87%8D%E6%96%B0%E4%BD%88%E7%BD%B2%E7%9A%84%E6%93%8D%E4%BD%9C%E6%96%B9%E6%B3%95)」操作時，將用到這裏的輸入方案源文件、並結合用戶定製的內容來編譯預設輸入方案。
 
-[用戶資料夾](https://github.com/rime/home/wiki/UserData) 則包含爲用戶準備的內容，如：
-  * 〔全局設定〕 `default.yaml`
-  * 〔發行版設定〕 `weasel.yaml`
-  * 〔預設輸入方案副本〕 `<方案標識>.schema.yaml`
+[用戶資料夾](https://github.com/rime/home/wiki/UserData) 包含
+用戶通過配方管理器 /plum/ 安裝或手動下載的數據文件：
 
-  * ※〔安裝信息〕 `installation.yaml`
-  * ※〔用戶狀態信息〕 `user.yaml`
+  * 〔下載安裝全局設定〕 `default.yaml`
+  * 〔下載安裝發行版設定〕 `weasel.yaml`
+  * 〔下載安裝輸入方案〕及配套的詞典源文件
 
-編譯輸入方案所產出的二進制文件：
-  * 〔Rime 棱鏡〕 `<方案標識>.prism.bin`
-  * 〔Rime 固態詞典〕 `<詞典名>.table.bin`
-  * 〔Rime 反查詞典〕 `<詞典名>.reverse.bin`
+用戶自定義的內容，如：
+  * ※〔用戶對全局設定的定製信息〕 `default.custom.yaml`
+  * ※〔用戶對預設輸入方案的定製信息〕 `<方案標識>.custom.yaml`
+  * ※〔用戶自製輸入方案〕及配套的詞典源文件
 
 記錄用戶寫作習慣的文件：
   * ※〔用戶詞典〕 `<詞典名>.userdb/` 或 `<詞典名>.userdb.kct`
   * ※〔用戶詞典快照〕 `<詞典名>.userdb.txt`、`<詞典名>.userdb.kct.snapshot` 見於同步文件夾
 
-以及用戶自己設定的：
-  * ※〔用戶對全局設定的定製信息〕 `default.custom.yaml`
-  * ※〔用戶對預設輸入方案的定製信息〕 `<方案標識>.custom.yaml`
-  * ※〔用戶自製輸入方案〕及配套的詞典源文件
+以及輸入法程序運行時記錄的數據：
+
+  * ※〔安裝信息〕 `installation.yaml`
+  * ※〔用戶狀態信息〕 `user.yaml`
 
 註：以上標有 ※ 號的文件，包含用戶資料，您在清理文件時要注意備份！
+
+編譯輸入法全局設定、發行版設定及輸入方案所產出的結果文件在 `build` 文件夾。
+輸入法工作時將讀取這些結果文件，只在部署過程中讀取對應的源文件。
+
+  * 設定文件 `default.yaml`, `weasel.yaml` 等等
+  * 〔Rime 輸入方案的編譯結果〕 `<方案標識>.schema.yaml`
+  * 〔Rime 棱鏡〕 `<方案標識>.prism.bin`
+  * 〔Rime 固態詞典〕 `<詞典名>.table.bin`
+  * 〔Rime 反查詞典〕 `<詞典名>.reverse.bin`
 
 # 詳解輸入方案
 
