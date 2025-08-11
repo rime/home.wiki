@@ -423,7 +423,42 @@ patch:
 
 https://gist.github.com/2309739
 
-倣此例，可啓用任一預設或自訂輸入方案，如【粵拼】、【注音】等。（詳解：參見前文「定製方案選單」一節）
+```yaml
+# 文件名：default.custom.yaml
+# 保存到： 
+#   ~/.config/ibus/rime  (linux)
+#   ~/Library/Rime       (macos)
+#   %APPDATA%\Rime       (windows)
+
+patch:
+  schema_list:
+    - schema: luna_pinyin          # 朙月拼音
+    - schema: luna_pinyin_simp     # 朙月拼音 简化字模式
+    - schema: luna_pinyin_tw       # 朙月拼音 臺灣正體模式
+    - schema: terra_pinyin         # 地球拼音 dì qiú pīn yīn
+    - schema: bopomofo             # 注音
+    - schema: bopomofo_tw          # 注音 臺灣正體模式
+    - schema: cangjie5             # 倉頡五代
+    - schema: cangjie5_express     # 倉頡 快打模式
+    # 以下方案非預裝，請先安裝 [配方包](https://rime.im/recipes/) 再啓用
+    - schema: quick5               # 速成
+    - schema: jyutping             # 粵拼
+    - schema: wubi86               # 五笔86
+    - schema: wubi_pinyin          # 五笔拼音混合輸入
+    - schema: combo_pinyin         # 宮保拼音
+    - schema: double_pinyin        # 自然碼雙拼
+    - schema: double_pinyin_mspy   # 微軟雙拼
+    - schema: double_pinyin_abc    # 智能ABC雙拼
+    - schema: double_pinyin_flypy  # 小鶴雙拼
+    - schema: wugniu        # 吳語上海話（新派）
+    - schema: wugniu_lopha  # 吳語上海話（老派）
+    - schema: sampheng      # 中古漢語三拼
+    - schema: zyenpheng     # 中古漢語全拼
+    - schema: ipa_xsampa    # X-SAMPA 國際音標
+    - schema: emoji         # emoji表情
+```
+
+倣此例，可啓用任一預設或自訂輸入方案，如【粵拼】【五筆】【雙拼】等。（詳解：參見前文「定製方案選單」一節）
 
 如果下載、自己製作了非預設的輸入方案，將源文件複製到「用戶資料夾」後，也用上面的方法將方案標識加入選單！
 
@@ -492,8 +527,35 @@ patch:
 
 https://gist.github.com/2981316
 
+```yaml
+# 中西文切換鍵的默認設置寫在 default.yaml 裏面
+# default.custom.yaml 在全局範圍重定義該組快速鍵，也可定義在 <輸入方案>.custom.yaml
+#
+# 可用的按鍵有 Caps_Lock, Shift_L, Shift_R, Control_L, control_R
+#
+# 已輸入編碼時按切換鍵，可以進一步設定輸入法中西文切換的形式。
+# 可選的臨時切換策略有三：
+# inline_ascii 在輸入法的臨時西文編輯區內輸入字母、數字、符號、空格等，回車上屏後自動復位到中文
+# commit_text 已輸入的候選文字上屏並切換至西文輸入模式
+# commit_code 已輸入的編碼字符上屏並切換至西文輸入模式
+# 設爲 noop，屏蔽該切換鍵
+#
+# 如果要把 Caps Lock 設爲只改變字母的大小寫而不做中西文切換，可將 Caps_Lock 對應的切換方式設爲 noop
+# 如果要以 Caps Lock 切換到西文模式，默認輸出小寫字母，請置 ascii_composer/good_old_caps_lock: false
+# 如果要以 Caps Lock 切換到西文模式，默認輸出大寫字母，請使用以下設置：
+
+patch:
+  ascii_composer/good_old_caps_lock: true
+  ascii_composer/switch_key:
+    Caps_Lock: commit_code
+    Shift_L: noop
+    Shift_R: noop
+    Control_L: commit_code
+    Control_R: commit_code
+```
+
 以及修改Caps Lock、左右Shift、左右Control鍵的行爲，提供三種切換方式。
-詳見 Gist 代碼註釋。
+詳見代碼註釋。
 
 #### 方便地輸入含數字的西文用戶名
 
@@ -505,11 +567,37 @@ https://gist.github.com/2981316
 
 https://gist.github.com/3076166
 
+```yaml
+# default.custom.yaml
+# 全局範圍識別輸入串爲 rime + 任意數字序列，以及形如 rimeime-1.2.3 的常用西文短語
+# 也可將本組 patch 寫入 <輸入方案ID>.custom.yaml 使這組規則僅在一款輸入方案中有效
+#
+# 第一例，輸入 rime 之後，再輸入任意一個數字，則立即識別爲西文輸入
+# 再加上 default.yaml 原有的 email 規則，識別包含 @ 字符的郵箱，於是可以一氣呵成 rime123@company.com 
+# 第二例，輸入到 rimeime 時，立即識別爲西文輸入，並可跟隨任意位數字及指定的符號
+
+patch:
+  recognizer/patterns/rime123: "^rime[0-9]+$"
+  recognizer/patterns/rimeime: "^rimeime[-_.0-9]*$"
+```
+
 #### 以方括號鍵換頁
+
+以【朙月拼音】爲例：
 
 https://gist.github.com/2316704
 
-添加 Mac 風格的翻頁鍵 `[ ]` 。這是比較直接的設定方式。下一則示例給出了一種更系統、可重用的設定方式。
+```yaml
+# luna_pinyin.custom.yaml
+
+patch:
+  "key_binder/bindings":
+    - { when: paging, accept: bracketleft, send: Page_Up }
+    - { when: has_menu, accept: bracketright, send: Page_Down }
+```
+
+添加 Mac 風格的翻頁鍵 `[ ]` 。
+這是比較直接的設定方式。下一則示例給出了一種更系統、可重用的設定方式。
 
 #### 使用西文標點兼以方括號鍵換頁
 
@@ -519,7 +607,18 @@ https://gist.github.com/2334409
 
 #### 以回車鍵清除編碼兼以分號、單引號選字
 
+以【倉頡五代】为例：
+
 https://gist.github.com/2390510
+
+```yaml
+# cangjie5.custom.yaml
+
+patch:
+  "key_binder/bindings":
+    - { when: composing, accept: Return, send: Escape }
+    - { when: has_menu, accept: semicolon, send: 2 }
+    - { when: has_menu, accept: apostrophe, send: 3 }```
 
 適合一些形碼輸入法（如五筆、鄭碼）的快手。
 
@@ -588,15 +687,44 @@ patch:
 
 #### 【朙月拼音】模糊音定製模板
 
+（有新方法，見下一節）
+
 https://gist.github.com/2320943
 
 【明月拼音·简化字／臺灣正體／語句流】也適用，
 只須將模板保存到 `luna_pinyin_simp.custom.yaml` 、 `luna_pinyin_tw.custom.yaml` 或 `luna_pinyin_fluency.custom.yaml` 。
 
 对比模糊音定製模板與[【朙月拼音】方案原件](https://github.com/rime/rime-luna-pinyin/blob/master/luna_pinyin.schema.yaml)，
-可見模板的做法是，在 `speller/algebra` 原有的規則中插入了一些定義模糊音的代碼行。
+可知，模板的做法是，在 `speller/algebra` 原有的規則中插入了一些定義模糊音的代碼行。
 
 類似方案如雙拼、粵拼等可參考模板演示的方法改寫 `speller/algebra` 。
+
+#### 【朙月拼音】模糊音配置
+
+【朙月拼音】的配置已經重構，可以更方便地選擇啓用模糊音特性：
+
+https://github.com/rime/rime-luna-pinyin/blob/46acf03142c12b5aeed7002675046bf7255eed35/pinyin.yaml#L9
+
+示例如下：
+
+```yaml
+  # luna_pinyin.custom.yaml
+  patch:
+    speller/algebra:
+      __patch:
+        - pinyin:/zh_z_bufen      # 啓用 zh/z 不分
+        - pinyin:/n_l_bufen       # 啓用 n/l 不分
+        #- pinyin:/r_l_bufen
+        #- pinyin:/r_y_bufen
+        - pinyin:/hu_f_buhun      # 啓用 hu/f 不昏
+        #- pinyin:/eng_ong_bufen
+        - pinyin:/en_eng_bufen    # 啓用 en/eng 不分
+        #- pinyin:/ziantuan
+        #- pinyin:/zhongguan
+        - pinyin:/abbreviation          # 啓用簡拼
+        - pinyin:/spelling_correction   # 啓用拼寫糾錯
+        - pinyin:/key_correction        # 啓用按鍵糾錯
+```
 
 #### 【吳語】模糊音定製模板
 
@@ -608,9 +736,29 @@ https://gist.github.com/2015335
 
 https://gist.github.com/2944320
 
+```yaml
+# 將反查詞典改爲粵拼。
+# 注意【速成】支持全碼、簡碼混合輸入，反查出來的實爲倉頡全碼。
+
+patch:
+  reverse_lookup/dictionary: jyutping
+  reverse_lookup/tips: 〔粵拼〕
+  reverse_lookup/preedit_format: []
+```
+
 #### 設定【倉頡】的反查碼爲雙拼
 
 https://gist.github.com/2944319
+
+```yaml
+# 因爲【雙拼】使用的詞典就是【朙月拼音】的詞典，所以輸入方案中原有的
+# reverse_lookup/dictionary: luna_pinyin 保持不變，另外指定一項 prism
+
+patch:
+  reverse_lookup/prism: double_pinyin
+  reverse_lookup/tips: 〔雙拼〕
+  reverse_lookup/preedit_format: []
+```
 
 ### 在Mac系統上輸入emoji表情
 
@@ -630,6 +778,9 @@ http://gist.github.com/3705586
 
 ### 五筆簡入繁出
 
+[`wubi`](https://github.com/rime/rime-wubi) 配方中的 `wubi_trad` 方案已配置好「簡入繁出」，將其加入方案選單即可。
+
+<del>
 【小狼毫】用家請到[[下載頁|Downloads]]取得「擴展方案集」。
 
 安裝完成後，執行輸入法設定，添加【五筆·簡入繁出】輸入方案。
@@ -637,6 +788,7 @@ http://gist.github.com/3705586
 其他版本請參考這篇說明：
 
 https://gist.github.com/3467172
+</del>
 
 #### 修正不對稱繁簡字
 
