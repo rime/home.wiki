@@ -618,7 +618,8 @@ patch:
   "key_binder/bindings":
     - { when: composing, accept: Return, send: Escape }
     - { when: has_menu, accept: semicolon, send: 2 }
-    - { when: has_menu, accept: apostrophe, send: 3 }```
+    - { when: has_menu, accept: apostrophe, send: 3 }
+```
 
 適合一些形碼輸入法（如五筆、鄭碼）的快手。
 
