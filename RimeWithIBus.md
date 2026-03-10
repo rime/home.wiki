@@ -25,27 +25,19 @@ Rime 已收錄於 [Ubuntu 12.10 (Quantal Quetzal)](http://old-releases.ubuntu.co
 安裝更多輸入方案：（推薦使用 [/plum/](https://github.com/rime/plum) 安裝最新版本）
 
     # 朙月拼音（預裝）
-    sudo apt-get install librime-data-luna-pinyin
+    sudo apt-get install rime-data-luna-pinyin
     # 雙拼
-    sudo apt-get install librime-data-double-pinyin
+    sudo apt-get install rime-data-double-pinyin
     # 宮保拼音
-    sudo apt-get install librime-data-combo-pinyin
+    sudo apt-get install rime-data-combo-pinyin
     # 注音、地球拼音
-    sudo apt-get install librime-data-terra-pinyin librime-data-bopomofo
+    sudo apt-get install rime-data-terra-pinyin rime-data-bopomofo
     # 倉頡五代（預裝）
-    sudo apt-get install librime-data-cangjie5
+    sudo apt-get install rime-data-cangjie5
     # 速成五代
-    sudo apt-get install librime-data-quick5
+    sudo apt-get install rime-data-quick5
     # 五筆86、袖珍簡化字拼音、五筆畫
-    sudo apt-get install librime-data-wubi librime-data-pinyin-simp librime-data-stroke-simp
-    # IPA (X-SAMPA)
-    sudo apt-get install librime-data-ipa-xsampa
-    # 上海吳語
-    sudo apt-get install librime-data-wugniu
-    # 粵拼
-    sudo apt-get install librime-data-jyutping
-    # 中古漢語拼音
-    sudo apt-get install librime-data-zyenpheng
+    sudo apt-get install rime-data-wubi rime-data-pinyin-simp
 
 ## Fedora 22+
 
