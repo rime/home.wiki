@@ -38,7 +38,6 @@
         有沒有人獎勵我 :-)
 
   * 倉頡轉世賦
-    [播放»](http://v.youku.com/v_show/id_XMzg0ODE0ODY0.html )
 
         倉頡公轉世　巧匠出河陰
         修此中州韻　豈言是凡品
