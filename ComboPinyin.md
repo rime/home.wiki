@@ -43,7 +43,8 @@
 [宮保拼音輸入方案](https://github.com/rime/rime-combo-pinyin) 是在 Rime 輸入法上實現該並擊法的配置。
 輸入方案代碼爲 `combo_pinyin`。
 
-Rime 輸入法的 `chord_composer` 組件支持對並擊鍵位的自定義，通過拼寫運算技術將並擊組合鍵映射爲拼音音節。
+宮保拼音輸入方案已升級至 4.0 串流並擊（`streaming_chord`）架構。
+通過原生時序定界與 Prism 棱鏡直接編譯技術，無縫整合 Rime 拼寫運算，實現出字零延遲、回顯清晰的並擊體驗。
 
 建議初學者通讀本文後，到訪 [宮保拼音鍵位練習](https://rime.io/typewriter/) 頁面練習指法；
 初步掌握並擊操作後，即可用 Rime 輸入法實踐並擊輸入。
@@ -364,6 +365,8 @@ Rime 輸入法支持 Windows、Linux、macOS 等電腦操作系統。詳見 [Rim
 
     SCZHLFGDBKTP-IUÜANREO
 
+註：在 Rime 配置文件及並擊詞典代碼中，撮口呼鍵位 `[Ü]` 記作 `V`。
+
 ### 並擊鍵位濃縮圖
 
 ![並擊鍵位](https://github.com/rime/home/blob/master/images/combo-pinyin-v3/combo-pinyin-chords.png)
@@ -448,7 +451,7 @@ Rime 輸入法支持 Windows、Linux、macOS 等電腦操作系統。詳見 [Rim
 #### 複韻母
 
 雙元音⟨ai, ei, ou⟩用 `[R]` 鍵與 `[A][E][O]` 並擊。`[R]` 代表韻尾 ⟨-i⟩ 或 ⟨-u⟩。
-  
+
 雙元音⟨ao⟩用`[AO]`並擊。韻尾的⟨-u⟩用與拼寫一致的 `[O]` 表示。
 
 ![](https://github.com/rime/home/blob/master/images/combo-pinyin-v3/combo-pinyin-ai-ao-an.png)
@@ -457,8 +460,20 @@ Rime 輸入法支持 Windows、Linux、macOS 等電腦操作系統。詳見 [Rim
 
 ![](https://github.com/rime/home/blob/master/images/combo-pinyin-v3/combo-pinyin-zh-ch-sh-ou-eng.png)
   
-雙元音與介音相拼，得⟨iao, iou, uai, uei⟩。
- 
+雙元音與介音相拼，得⟨iao, iou, iai, uai, uei⟩。
+
+  - `[IAO]` = ⟨iao⟩
+  - `[IR]`  = ⟨iou⟩（省略中間元音，並擊 `[IR]`）
+  - `[IAR]` = ⟨iai⟩（如「崖」字舊音，亦爲中原官話等方言必備韻母）
+  - `[UAR]` = ⟨uai⟩
+  - `[UR]`  = ⟨uei⟩（省略中間元音，並擊 `[UR]`）
+
+注意：
+
+1. 在新版規範中，`[IAR]` 專用於拼寫 ⟨iai⟩，不再作爲 ⟨iao⟩ 的替代形式；輸入 ⟨iao⟩ 請一律使用符合拼寫的 `[IAO]`。
+
+2. 上述 ⟨iou, uei⟩ 省略中間元音的指法，不同於漢語拼音在零聲母時須改寫爲 ⟨you, wei⟩ 的拼寫規則，宮保拼音在自成音節時依然統一並擊 [IR] 與 [UR]。
+
 ![](https://github.com/rime/home/blob/master/images/combo-pinyin-v3/combo-pinyin-iao-yuan.png)
 
 ![](https://github.com/rime/home/blob/master/images/combo-pinyin-v3/combo-pinyin-j-q-x-iou-yun.png)
@@ -466,11 +481,6 @@ Rime 輸入法支持 Windows、Linux、macOS 等電腦操作系統。詳見 [Rim
 ![](https://github.com/rime/home/blob/master/images/combo-pinyin-v3/combo-pinyin-uai-ian.png)
 
 ![](https://github.com/rime/home/blob/master/images/combo-pinyin-v3/combo-pinyin-m-n-r-uei-in.png)
-
-⟨iou⟩省略中間的元音字母，並擊 `[IR]`；
-⟨uei⟩省略中間的元音字母，並擊 `[UR]`。
-
-不同於漢語拼音的拼寫規則，上述省略形式也用於零聲母音節⟨you, wei⟩。
 
 #### 鼻韻母
 
@@ -567,8 +577,8 @@ Rime 輸入法支持 Windows、Linux、macOS 等電腦操作系統。詳見 [Rim
     [SH] = ⟨shi⟩
     [HG] = ⟨ri⟩
 
-    [Z] = ⟨si⟩
-    [C] = ⟨si⟩
+    [Z] = ⟨zi⟩
+    [C] = ⟨ci⟩
     [S] = ⟨si⟩
 
 這兩組聲母的缺省韻母爲舌尖元音⟨ï⟩。
@@ -621,6 +631,15 @@ https://github.com/rime/home/blob/master/manual/combo-pinyin-cheatsheet.pdf
 輸入技術，亦無他，惟手熟耳。
 Rime 輸入法多平臺可及，宮保拼音的並擊方案對電腦鍵盤做了最大程度的兼容，於是用家初步掌握後即可在工作、學習中充分鍛鍊，達到慣用。
 
-宮保拼音還在探索適配特殊配列鍵盤、加入縮略碼等速錄的機制。有關這些方向的發展，請關注 [rime/rime-combo-pinyin](https://github.com/rime/rime-combo-pinyin) 代碼庫的更新。
-
 祝你打字愉快！
+
+### 衍生方案
+
+宮保拼音還在探索適配特殊鍵盤佈局、支持縮略碼等速記機制。
+
+[宮保並擊術 (`combo_pinyin_steno`)](https://github.com/lotem/rime-combo-pinyin-steno): 初階速記方案及縮略碼詞庫。
+
+宮保拼音的並擊哲學與鍵盤幾何，已推廣至粵語及中原官話音系。
+
+  - [宮保粵拼 (`combo_jyutping`)](https://github.com/lotem/rime-combo-jyutping)：以《分韻撮要》與現代廣州話爲基準，並擊塞音入聲與長短元音。
+  - [中原話宮保拼音 (`zhung_combo`)](https://github.com/lotem/rime-zhung)：原生支持鄭州老派音系、分尖團與入聲舒化對立。
