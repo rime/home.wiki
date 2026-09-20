@@ -635,11 +635,16 @@ Rime 輸入法多平臺可及，宮保拼音的並擊方案對電腦鍵盤做了
 
 ### 衍生方案
 
+利用聲調提升選字和組詞準度：
+
+- 聲調輔碼（`combo_pinyin_tone_aux`）配合地球拼音詞典，支持單擊符號鍵追加聲調。
+- 聲韻調並擊（`combo_pinyin_tone`）配合地球拼音詞典，支持聲韻調一次並擊。
+
 宮保拼音還在探索適配特殊鍵盤佈局、支持縮略碼等速記機制。
 
-[宮保並擊術 (`combo_pinyin_steno`)](https://github.com/lotem/rime-combo-pinyin-steno): 初階速記方案及縮略碼詞庫。
+- [宮保並擊術 (`combo_pinyin_steno`)](https://github.com/lotem/rime-combo-pinyin-steno): 初階速記方案及縮略碼詞庫。
 
 宮保拼音的並擊哲學與鍵盤幾何，已推廣至粵語及中原官話音系。
 
-  - [宮保粵拼 (`combo_jyutping`)](https://github.com/lotem/rime-combo-jyutping)：以《分韻撮要》與現代廣州話爲基準，並擊塞音入聲與長短元音。
-  - [中原話宮保拼音 (`zhung_combo`)](https://github.com/lotem/rime-zhung)：原生支持鄭州老派音系、分尖團與入聲舒化對立。
+- [宮保粵拼 (`combo_jyutping`)](https://github.com/lotem/rime-combo-jyutping)：以《分韻撮要》與現代廣州話爲基準，並擊塞音入聲與長短元音。
+- [中原話宮保拼音 (`zhung_combo`)](https://github.com/lotem/rime-zhung)：原生支持鄭州老派音系、分尖團與入聲舒化對立。
